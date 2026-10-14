@@ -10,8 +10,8 @@ import VisitorServices from "@/components/VisitorServices.astro";
 import { nearbyAttractions, place } from "@/data/place";
 import { placeJsonLd } from "@/lib/seo";
 
-const title = `交通・駐車場｜${place.name}（${place.englishName}）への行き方｜${place.state}${place.city}`;
-const description = `${place.state}${place.city}・${place.name}へのJR烏山線滝駅からの徒歩アクセス、車での行き方、無料駐車場、所在地（${place.addressEnglish}）、周辺の設備と隣接スポットをまとめました。`;
+const title = `龍門の滝の駐車場・アクセス｜無料駐車場と滝駅からの行き方`;
+const description = `栃木県那須烏山市・龍門の滝へのアクセス案内。無料駐車場約50台、JR烏山線「滝駅」から徒歩約5分。車・電車での行き方と散策時の注意点を紹介。`;
 ---
 <BaseLayout title={title} description={description} path="/access/" schema={placeJsonLd(Astro.site)}>
   <section class="page-title">
@@ -24,8 +24,8 @@ const description = `${place.state}${place.city}・${place.name}へのJR烏山�
         ]}
       />
       <p class="eyebrow">交通</p>
-      <h1>{place.city}・{place.name}への行き方と駐車場</h1>
-      <p>滝駅から徒歩約5分。車の場合は無料駐車場を起点に、民芸館と滝を合わせて回れます。</p>
+      <h1>龍門の滝の駐車場・アクセス完全ガイド</h1>
+      <p>滝駅から徒歩約5分。車の場合は無料駐車場を起点に、民芸館と滝を合わせて回れます。駐車場から滝の展望位置までは遊歩道で約5〜10分です。</p>
     </div>
   </section>
 
@@ -81,6 +81,26 @@ const description = `${place.state}${place.city}・${place.name}へのJR烏山�
         <h3>駐車場</h3>
         <p>観光駐車場は普通車約50台・無料の案内があります。民芸館側にも普通車用の駐車スペースがあり、混雑時は現地案内に従ってください。駐車場から滝へは遊歩道でそのまま向かえます。</p>
         <p class="note">遊歩道には階段や濡れた石があります。雨天後や冬季は滑りやすいため、車を降りた後も足元に注意が必要です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-panel">
+      <div>
+        <SectionHeading eyebrow="駐車場から滝まで" title="歩くルートと目安" text="駐車場を降りてから、実際に滝を眺める位置までの流れをまとめました。" />
+        <ol class="access-steps">
+          <li><strong>駐車場・民芸館前でトイレを済ませる</strong><br />滝壺へ下りる前にすませておくと安心です（トイレは数に限りがあります）。</li>
+          <li><strong>遊歩道を滝方向へ進む</strong><br />整備された遊歩道を通り、のんびり歩いて約5〜10分で展望位置に着きます。</li>
+          <li><strong>階段・坂・濡れた石に注意</strong><br />中段へ下りる区間には階段や濡れた石があります。ベビーカーや車いすは、上部の見晴らし位置からの全景鑑賞が現実的です。</li>
+          <li><strong>滝と列車の通過を待つ</strong><br />JR烏山線が滝の上を通過する数秒を狙うなら、あらかじめ時刻を確認してから安全な位置でお待ちください。</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>ベビーカー・車いす・高齢の方へ</h3>
+        <p>駐車場〜民芸館周辺は段差が少なく立ち寄りやすい一方、滝壺近くは階段・坂・濡れた足元があります。無理をせず、天候や体力に合わせて上部の展望位置から全景を楽しむのがおすすめです。</p>
+        <h3>雨上がり・紅葉シーズンの注意</h3>
+        <p>雨上がりは水量が増えて迫力が出る一方、遊歩道が滑りやすくなります。秋の紅葉期や大型連休は駐車場・遊歩道ともに混み合うため、午前中の早い時間の到着が快適です。増水時は遊歩道の一部が観覧制限になる場合があるため、現地の案内に従ってください。</p>
       </div>
     </div>
   </section>

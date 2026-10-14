@@ -5,8 +5,8 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import { faqItems, place } from "@/data/place";
 import { faqJsonLd, placeJsonLd } from "@/lib/seo";
 
-const title = `よくある質問（駐車場・アクセス・料金）｜${place.name}（${place.englishName}）｜${place.state}${place.city}`;
-const description = `${place.state}${place.city}・${place.name}の料金、所在地、駐車場、電車アクセス、滞在時間、列車撮影、Google マップの評価（${place.ratingValue}・${place.reviewCountLabel}件）を質問形式でまとめました。`;
+const title = `龍門の滝のよくある質問｜駐車場・料金・所要時間・歩き方`;
+const description = `龍門の滝を訪れる前に知りたい情報をQ&A形式で紹介。駐車場、見学料金、滝駅からのアクセス、所要時間、遊歩道の足元、撮影時の注意点をまとめています。`;
 ---
 <BaseLayout title={title} description={description} path="/faq/" schema={[placeJsonLd(Astro.site), faqJsonLd()]}>
   <section class="page-title">
@@ -19,8 +19,8 @@ const description = `${place.state}${place.city}・${place.name}の料金、所�
         ]}
       />
       <p class="eyebrow">質問</p>
-      <h1>{place.name}のよくある質問</h1>
-      <p>はじめて龍門の滝を訪れる前に知っておきたいことを、短く確認できます。</p>
+      <h1>龍門の滝のよくある質問</h1>
+      <p>はじめて龍門の滝を訪れる前に知っておきたいことを、駐車場・料金・所要時間・歩き方を中心に短く確認できます。</p>
     </div>
   </section>
 

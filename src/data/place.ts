@@ -28,11 +28,11 @@ export const place = {
   facilityHours: "龍門ふるさと民芸館 9:00〜16:00／龍門カフェ 10:00〜15:00",
   facilityClosed: "毎週火曜日、年末年始。祝日の場合は翌日休館の案内あり。",
   ratingValue: "4.1",
-  reviewCount: "2796",
-  reviewCountLabel: "2,796",
+  reviewCount: "2827",
+  reviewCountLabel: "2,827",
   ratingSource: "Google マップ（Google Maps）のユーザー評価",
-  ratingSyncedAt: "2026年9月",
-  ratingSyncedYearMonth: "2026-09",
+  ratingSyncedAt: "2026年10月",
+  ratingSyncedYearMonth: "2026-10",
   ratingSourceNote:
     "Google マップのユーザー評価を引用しています。最新の評価・口コミは必ず Google マップの掲載ページでご確認ください。",
   description:
@@ -69,6 +69,11 @@ export const officialLinks = [
     name: "那須烏山市観光協会",
     url: "https://www.nasukarasuyama.com/",
     note: "那須烏山エリアの観光情報・イベント情報。"
+  },
+  {
+    name: "栃木県 観光情報（とちぎ旅ネット）",
+    url: "https://www.tochigiji.or.jp/spot/s6561",
+    note: "龍門の滝の所在地・見学情報を掲載する県公式の観光ポータル。"
   },
   {
     name: "栃木県 公式ホームページ",
@@ -277,7 +282,15 @@ export const faqItems = [
     answer: "給油設備と充電設備はいずれも幹線道路沿いと市街地方面に点在します（おおよそ車で10〜25分圏）。山間部へ向かう前に残量を確認しておくと安心です。"
   },
   {
+    question: "駐車場から滝まで歩いて何分ですか？",
+    answer: "無料駐車場（普通車約50台）から遊歩道を通って滝の展望位置まで、のんびり歩いて約5〜10分ほどです。駐車場から民芸館側へ回ると段差が少ない経路もあります。紅葉期や休日は駐車場が埋まりやすいため、早めの到着がおすすめです。"
+  },
+  {
+    question: "雨の後や紅葉シーズンの混雑はどうですか？",
+    answer: "雨上がりは水量が増えて迫力が出る一方、遊歩道の石や階段が滑りやすくなります。紅葉の秋と大型連休は駐車場・遊歩道ともに混み合うため、午前中の早い時間の訪問が快適です。増水時は遊歩道の一部が観覧制限になる場合があるため、現地の案内に従ってください。"
+  },
+  {
     question: "Google マップの評価はいくつですか？",
-    answer: "2026年9月時点の Google マップのユーザー評価は 4.1（2,796件）です。評価と件数は変動するため、最新の口コミは Google マップの掲載ページでご確認ください。"
+    answer: "2026年10月時点の Google マップのユーザー評価は 4.1（2,827件）です。評価と件数は変動するため、最新の口コミは Google マップの掲載ページでご確認ください。"
   }
 ] as const;

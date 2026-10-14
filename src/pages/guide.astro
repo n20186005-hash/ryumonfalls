@@ -5,8 +5,8 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import { highlights, images, place, seasons } from "@/data/place";
 import { placeJsonLd } from "@/lib/seo";
 
-const title = `見どころ｜${place.name}（${place.englishName}）ガイド｜${place.state}${place.city}`;
-const description = `${place.state}${place.city}の${place.name}（${place.englishName}）の滝壺、男釜・女釜、大蛇伝説、JR烏山線との撮影ポイント、季節ごとの楽しみ方を紹介します。`;
+const title = `龍門の滝の見どころ｜紅葉・写真撮影・烏山線と大蛇伝説`;
+const description = `龍門の滝で見たい景色を紹介。幅約65mの滝、上を走るJR烏山線、春の桜や秋の紅葉、男釜・女釜の甌穴と大蛇伝説など、観賞のポイントをまとめました。`;
 ---
 <BaseLayout title={title} description={description} path="/guide/" schema={placeJsonLd(Astro.site)}>
   <section class="page-title">
@@ -19,8 +19,9 @@ const description = `${place.state}${place.city}の${place.name}（${place.engli
         ]}
       />
       <p class="eyebrow">見どころ</p>
-      <h1>{place.name}の見どころ</h1>
+      <h1>龍門の滝の見どころ・季節の風景・撮影ポイント</h1>
       <p>{place.description}</p>
+      <p class="note">「竜門の滝」と表記されることもありますが、正式・当サイトでは「龍門の滝（りゅうもんのたき）」を採用しています。いずれも栃木県那須烏山市の同一の滝を指します。</p>
     </div>
   </section>
 

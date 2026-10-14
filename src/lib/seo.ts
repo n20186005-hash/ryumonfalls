@@ -39,6 +39,7 @@ export function placeJsonLd(site?: URL | string) {
     alternateName: [
       place.kana,
       place.englishName,
+      "竜門の滝",
       `${place.city}${place.name}`,
       `${place.englishName} ${place.cityEnglish}`,
       `${place.name} ${place.state}${place.city}`
