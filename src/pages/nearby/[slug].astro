@@ -1,0 +1,130 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { nearbyMap, nearbySpots, nearbyUrl, type NearbySpot } from "@/data/nearby";
+
+export function getStaticPaths() {
+  return nearbySpots.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
+}
+
+interface Props { spot: NearbySpot }
+const { spot } = Astro.props;
+const path = nearbyUrl(spot);
+const address = `栃木県${spot.town}${spot.address ?? ""}`;
+const map = nearbyMap(spot);
+const related = nearbySpots.filter((item) => item.town === spot.town && item.slug !== spot.slug).slice(0, 3);
+const breadcrumb = [
+  { label: "龍門の滝 ホーム", href: "/" },
+  { label: "周辺スポット", href: "/nearby/" },
+  { label: spot.name }
+];
+const faq = [
+  { question: `${spot.name}はどこにありますか？`, answer: `${address}にあります。ページ内の地図から目的地を開けます。` },
+  { question: `${spot.name}への行き方は？`, answer: spot.access },
+  { question: "どんな順序で見て回れますか？", answer: spot.visit },
+  {
+    question: "見学時間や料金はどこで確認できますか？",
+    answer: [spot.hours, spot.closed, spot.fee, "最新の見学条件は施設・観光案内を参照してください。"].filter(Boolean).join("。")
+  },
+  {
+    question: "続けて立ち寄れる場所はありますか？",
+    answer: `同じ${spot.town}の${related.map(({ name }) => name).join("、")}も周辺ガイドで紹介しています。`
+  }
+];
+const schema = {
+  "@context": "https://schema.org", "@type": "TouristAttraction",
+  "@id": new URL(path + "#place", Astro.site).href,
+  url: new URL(path, Astro.site).href,
+  name: spot.name, description: spot.description, image: spot.image,
+  address: {
+    "@type": "PostalAddress", addressCountry: "JP", addressRegion: "栃木県",
+    addressLocality: spot.town, streetAddress: spot.address
+  },
+  hasMap: map,
+  subjectOf: { "@type": "WebPage", url: spot.source }
+};
+const faqSchema = {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: faq.map(({ question, answer }) => ({
+    "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer }
+  }))
+};
+---
+<BaseLayout
+  title={`${spot.name}（${spot.town}）｜見どころ・アクセス`}
+  description={spot.description}
+  path={path}
+  image={spot.image}
+  imageAlt={`${spot.name}の現地写真`}
+  schema={[schema, faqSchema]}
+>
+  <section class="page-title">
+    <div class="page-title-inner">
+      <Breadcrumb tone="light" items={breadcrumb} />
+      <p class="eyebrow">栃木県{spot.town}</p>
+      <h1>{spot.name}</h1>
+      <p>{spot.description}</p>
+      <a class="btn btn-ghost" href={map}>Google マップで場所を見る</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split-panel">
+      <div>
+        <SectionHeading title={`${spot.name}の見どころ`} />
+        {spot.operator && <p>管理・運営：{spot.operator}（<a href={spot.operatorSource ?? spot.source}>施設資料</a>）</p>}
+        <figure class="spot-photo">
+          <img src={spot.image} alt={`${spot.name}の現地写真`} loading="lazy" decoding="async" />
+          <figcaption><a href={spot.imageSource ?? spot.source}>写真出典</a></figcaption>
+        </figure>
+        <h3>見学の順序</h3>
+        <ol><li>{spot.access}</li><li>{spot.visit}</li></ol>
+        <h3>撮影・観賞のポイント</h3>
+        <p>{spot.scene}</p>
+        <h2>交通アクセス</h2>
+        <p>{spot.access}</p>
+      </div>
+      <div class="panel">
+        <h2>基本情報</h2>
+        <dl>
+          <div><dt>名称</dt><dd>{spot.name}</dd></div>
+          <div><dt>{spot.address ? "所在地" : "エリア"}</dt><dd>{address}</dd></div>
+          {spot.hours && <div><dt>開館・利用時間</dt><dd>{spot.hours}</dd></div>}
+          {spot.closed && <div><dt>休館日</dt><dd>{spot.closed}</dd></div>}
+          {spot.fee && <div><dt>料金</dt><dd>{spot.fee}</dd></div>}
+          {spot.contact && <div><dt>問い合わせ</dt><dd>{spot.contact}</dd></div>}
+          <div><dt>施設・観光案内</dt><dd><a href={spot.source}>{spot.name}の案内を読む</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading title="評価・口コミ" />
+      <a class="btn btn-dark" href={map}>Google マップで{spot.name}の評価・口コミを見る</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading title="よくある質問" />
+      {faq.map(({ question, answer }) => <details class="panel"><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading title="周辺の立ち寄り先" />
+      <ul>
+        {related.map((item) => <li><a href={nearbyUrl(item)}>{item.name}</a></li>)}
+        <li><a href="/nearby/">龍門の滝 周辺スポット一覧</a></li>
+        <li><a href="/access/">龍門の滝の交通・駐車場</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .spot-photo { margin: 1.25rem 0; }
+  .spot-photo img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+  .spot-photo figcaption { margin-top: 0.4rem; font-size: 0.875rem; }
+  details + details { margin-top: 0.75rem; }
+</style>
