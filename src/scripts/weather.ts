@@ -110,7 +110,7 @@ function refreshAll(): void {
 /** コンポーネントが複数回描画されても更新タイマーは1つだけにする。 */
 export function startForecastRefresh(): void {
   const flag = "__ryumonForecastRefresh";
-  const scope = window as Window & Record<string, boolean | undefined>;
+  const scope = window as Window & { __ryumonForecastRefresh?: boolean };
 
   if (scope[flag]) return;
   scope[flag] = true;
