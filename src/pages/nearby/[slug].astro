@@ -4,6 +4,8 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import { nearbyMap, nearbySpots, nearbyUrl, type NearbySpot } from "@/data/nearby";
 
+import { nearbyRoutes, nearbyRouteUrl, resolveRouteStop } from "@/data/nearby-routes";
+
 export function getStaticPaths() {
   return nearbySpots.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
 }
@@ -14,6 +16,12 @@ const path = nearbyUrl(spot);
 const address = `栃木県${spot.town}${spot.address ?? ""}`;
 const map = nearbyMap(spot);
 const related = nearbySpots.filter((item) => item.town === spot.town && item.slug !== spot.slug).slice(0, 3);
+const route = nearbyRoutes.find((item) => item.stops.some((stop) => stop.slug === spot.slug));
+const position = route?.stops.findIndex((stop) => stop.slug === spot.slug) ?? -1;
+const previous = route?.stops[position - 1];
+const next = route?.stops[position + 1];
+const previousStop = previous && resolveRouteStop(previous.slug);
+const nextStop = next && resolveRouteStop(next.slug);
 const breadcrumb = [
   { label: "龍門の滝 ホーム", href: "/" },
   { label: "周辺スポット", href: "/nearby/" },
@@ -79,6 +87,14 @@ const faqSchema = {
         </figure>
         <h3>見学の順序</h3>
         <ol><li>{spot.access}</li><li>{spot.visit}</li></ol>
+        {route && (
+          <div>
+            <h3>このスポットを含む半日コース</h3>
+            <p><a href={nearbyRouteUrl(route)}>{route.title}</a>の第{position + 1}地点です。{route.stops[position].note}</p>
+            {previousStop && <p>一つ前の立ち寄り先は<a href={previousStop.url}>{previousStop.name}</a>です。</p>}
+            {nextStop && <p>次は<a href={nextStop.url}>{nextStop.name}</a>へ進みます。</p>}
+          </div>
+        )}
         <h3>撮影・観賞のポイント</h3>
         <p>{spot.scene}</p>
         <h2>交通アクセス</h2>
