@@ -1,4 +1,7 @@
 ---
+import { nearbySpots, nearbyUrl } from "@/data/nearby";
+import { nearbyVisitGuides } from "@/data/nearby-visit-guides";
+import { nearbyRoutes, nearbyRouteUrl } from "@/data/nearby-routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import InfoPill from "@/components/InfoPill.astro";
@@ -26,6 +29,8 @@ import {
 } from "@/data/place";
 import { faqJsonLd, placeJsonLd } from "@/lib/seo";
 import galleryScriptUrl from "../scripts/gallery.ts?url";
+
+const featuredNearby = nearbySpots.filter((spot) => nearbyVisitGuides[spot.slug]);
 
 const title = `龍門の滝（栃木県那須烏山市）｜見どころ・駐車場・アクセス案内`;
 const description = `栃木県那須烏山市の龍門の滝を訪れる方向けの非公式観光ガイド。高さ約20m、幅約65mの滝の見どころ、無料駐車場、JR滝駅からのアクセス、写真撮影のポイントを紹介。`;
@@ -231,6 +236,16 @@ const description = `栃木県那須烏山市の龍門の滝を訪れる方向�
         text={`${place.name}を訪ねる際は、${place.nearbyLandmark1}や${place.nearbyLandmark2}など、周辺の史跡・見どころも合わせて歩けます。水音を聞いたあと、民芸館・寺院・町の文化施設へ足を伸ばすと、${place.city}らしい半日旅になります。`}
       />
       <p><a class="btn btn-dark" href="/nearby/">周辺スポットの詳しいガイド</a></p>
+      <div class="story-card">
+        <h3>周辺を半日で巡る</h3>
+        <ul>
+          {nearbyRoutes.map((route) => <li><a href={nearbyRouteUrl(route)}>{route.title}</a></li>)}
+        </ul>
+        <h3>那珂川と黒羽の立ち寄り先</h3>
+        <ul>
+          {featuredNearby.map((spot) => <li><a href={nearbyUrl(spot)}>{spot.name}</a></li>)}
+        </ul>
+      </div>
       <div class="list-grid">
         {nearbyAttractions.map((spot) => (
           <article class="list-card">

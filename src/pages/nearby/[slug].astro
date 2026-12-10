@@ -6,6 +6,8 @@ import { nearbyMap, nearbySpots, nearbyUrl, type NearbySpot } from "@/data/nearb
 
 import { nearbyRoutes, nearbyRouteUrl, resolveRouteStop } from "@/data/nearby-routes";
 
+import { nearbyVisitGuides } from "@/data/nearby-visit-guides";
+
 export function getStaticPaths() {
   return nearbySpots.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
 }
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 interface Props { spot: NearbySpot }
 const { spot } = Astro.props;
 const path = nearbyUrl(spot);
+const guide = nearbyVisitGuides[spot.slug];
 const address = `栃木県${spot.town}${spot.address ?? ""}`;
 const map = nearbyMap(spot);
 const related = nearbySpots.filter((item) => item.town === spot.town && item.slug !== spot.slug).slice(0, 3);
@@ -27,7 +30,7 @@ const breadcrumb = [
   { label: "周辺スポット", href: "/nearby/" },
   { label: spot.name }
 ];
-const faq = [
+const faq = guide?.faq.map(([question, answer]) => ({ question, answer })) ?? [
   { question: `${spot.name}はどこにありますか？`, answer: `${address}にあります。ページ内の地図から目的地を開けます。` },
   { question: `${spot.name}への行き方は？`, answer: spot.access },
   { question: "どんな順序で見て回れますか？", answer: spot.visit },
@@ -44,7 +47,7 @@ const schema = {
   "@context": "https://schema.org", "@type": "TouristAttraction",
   "@id": new URL(path + "#place", Astro.site).href,
   url: new URL(path, Astro.site).href,
-  name: spot.name, description: spot.description, image: spot.image,
+  name: spot.name, description: spot.description, image: guide ? [spot.image, ...guide.photos.map(([url]) => url)] : spot.image,
   address: {
     "@type": "PostalAddress", addressCountry: "JP", addressRegion: "栃木県",
     addressLocality: spot.town, streetAddress: spot.address
@@ -76,17 +79,41 @@ const faqSchema = {
       <a class="btn btn-ghost" href={map}>Google マップで場所を見る</a>
     </div>
   </section>
+  {guide && (
+    <section class="section" aria-labelledby="about-spot">
+      <div class="container">
+        <div class="story-card">
+          <h2 id="about-spot">{spot.name}について</h2>
+          <p>{guide.management}</p>
+          <p><a href={spot.operatorSource ?? spot.source}>管理・運営の参照資料</a></p>
+        </div>
+      </div>
+    </section>
+  )}
   <section class="section">
     <div class="container split-panel">
       <div>
         <SectionHeading title={`${spot.name}の見どころ`} />
-        {spot.operator && <p>管理・運営：{spot.operator}（<a href={spot.operatorSource ?? spot.source}>施設資料</a>）</p>}
+        {!guide && spot.operator && <p>管理・運営：{spot.operator}（<a href={spot.operatorSource ?? spot.source}>施設資料</a>）</p>}
         <figure class="spot-photo">
           <img src={spot.image} alt={`${spot.name}の現地写真`} loading="lazy" decoding="async" />
           <figcaption><a href={spot.imageSource ?? spot.source}>写真出典</a></figcaption>
         </figure>
+        {guide && (
+          <>
+            <h3>歴史と成り立ち</h3>
+            <p>{guide.background}</p>
+            <h3>造りと観察のポイント</h3>
+            <p>{guide.features}</p>
+            <h3>見学時間の目安</h3>
+            <p>{guide.tip}</p>
+          </>
+        )}
         <h3>見学の順序</h3>
-        <ol><li>{spot.access}</li><li>{spot.visit}</li></ol>
+        <ol class="access-steps">
+          {(guide?.steps ?? [spot.access, spot.visit]).map((step) => <li>{step}</li>)}
+        </ol>
+        {guide && <p>{spot.visit}</p>}
         {route && (
           <div>
             <h3>このスポットを含む半日コース</h3>
@@ -97,8 +124,15 @@ const faqSchema = {
         )}
         <h3>撮影・観賞のポイント</h3>
         <p>{spot.scene}</p>
+        {guide?.photos.map(([url, alt, source]) => (
+          <figure class="spot-photo">
+            <img src={url} alt={alt} loading="lazy" decoding="async" />
+            <figcaption><a href={source}>写真出典</a></figcaption>
+          </figure>
+        ))}
         <h2>交通アクセス</h2>
         <p>{spot.access}</p>
+        {guide && <p><a href={map}>{spot.name}を Google マップで開く</a></p>}
       </div>
       <div class="panel">
         <h2>基本情報</h2>

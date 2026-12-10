@@ -519,13 +519,17 @@ export const nearbySpots: NearbySpot[] = [
     "name": "那須八幡塚古墳",
     "town": "那珂川町",
     "description": "権津川流域に築かれた前方後方墳。那須小川古墳群の一角で、現地の地形から古墳の輪郭を読み取る。",
-    "access": "那珂川町小川方面へ車で。地図は古墳名で検索し、資料館の住所とは区別します。",
+    "access": "那珂川町吉田へ車で。地図には「那須八幡塚古墳」を設定し、小川にある資料館と区別します。",
     "visit": "資料館で出土品の背景をつかんでから、古墳の外周で前方部と後方部の位置を確認しましょう。",
     "scene": "墳丘の端と周りの平地が一緒に入る角度から見ると、盛土の高さがわかります。",
     "source": "https://www.town.tochigi-nakagawa.lg.jp/0101/info-0000000592-0.html",
     "image": "https://kofun.info/files/photo/spot/0001/4000/00014504.jpg",
     "imageSource": "https://kofun.info/kofun/26",
-    "contact": "那珂川町教育委員会 生涯学習課文化財係"
+    "contact": "那珂川町教育委員会 生涯学習課文化財係",
+    "address": "吉田",
+    "operator": "那珂川町（那須小川古墳群）",
+    "operatorSource": "https://bunkazai.pref.tochigi.lg.jp/cultural/%E3%80%90%E9%82%A3%E9%A0%88%E5%B0%8F%E5%B7%9D%E5%8F%A4%E5%A2%B3%E7%BE%A4%E3%80%80%E9%A7%92%E5%BD%A2%E5%A4%A7%E5%A1%9A%E5%8F%A4%E5%A2%B3%E3%80%80%E5%90%89%E7%94%B0%E6%B8%A9%E6%B3%89%E7%A5%9E%E7%A4%BE/",
+    "map": "https://www.google.com/maps/search/?api=1&query=%E9%82%A3%E9%A0%88%E5%85%AB%E5%B9%A1%E5%A1%9A%E5%8F%A4%E5%A2%B3%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E9%82%A3%E7%8F%82%E5%B7%9D%E7%94%BA%E5%90%89%E7%94%B0"
   },
   {
     "slug": "nakagawa-suizokuen",
@@ -533,7 +537,7 @@ export const nearbySpots: NearbySpot[] = [
     "town": "大田原市",
     "address": "佐良土2686",
     "description": "那珂川の身近な魚からアマゾンの大型魚まで、川ごとに異なる淡水の環境を見比べられる。",
-    "access": "車で佐良土へ。ナビは「栃木県なかがわ水遊園」を指定します。",
+    "access": "車は佐良土2686の水遊園駐車場へ。路線バスやタクシーを利用する場合は、公式交通案内で乗り継ぎと復路を確認してください。",
     "visit": "おもしろ魚館では那珂川の展示を先に見て、アマゾンの大水槽と水の流れや魚の姿を比べましょう。",
     "scene": "水槽ではフラッシュの使用可否を館内表示で確認。池のほとりからは建物と水面を一緒に眺められます。",
     "source": "https://tnap.jp/subcontents/faq.php",
@@ -541,7 +545,10 @@ export const nearbySpots: NearbySpot[] = [
     "imageSource": "https://www.kateigaho.com/culture/hobby/179748",
     "operator": "公益財団法人栃木県農業振興公社（指定管理者）",
     "operatorSource": "https://www.pref.tochigi.lg.jp/k03/pref/kihon/kansa/documents/20260316105347.pdf#page=97",
-    "hours": "開園9:30〜17:00、魚館9:30〜16:30（最新情報は公式案内）"
+    "hours": "園内9:30〜17:00、魚館9:30〜16:30（通常の最終入館16:00）",
+    "closed": "原則月曜と第4木曜。祝日・特別期間は公式カレンダーを参照",
+    "fee": "魚館は高校生以上900円、小中学生300円、未就学児無料",
+    "map": "https://www.google.com/maps/search/?api=1&query=%E6%A0%83%E6%9C%A8%E7%9C%8C%E3%81%AA%E3%81%8B%E3%81%8C%E3%82%8F%E6%B0%B4%E9%81%8A%E5%9C%92%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E4%BD%90%E8%89%AF%E5%9C%9F2686"
   },
   {
     "slug": "kamizamuraizuka",
@@ -555,7 +562,10 @@ export const nearbySpots: NearbySpot[] = [
     "source": "https://www.city.ohtawara.tochigi.jp/docs/2013082767660/",
     "image": "https://blog-imgs-166-origin.fc2.com/g/o/g/gogohiderin/20230923204505a56.jpg",
     "imageSource": "https://gogohiderin.blog.fc2.com/blog-entry-1724.html",
-    "contact": "大田原市の文化財担当窓口"
+    "contact": "大田原市の文化財担当窓口",
+    "operator": "大田原市",
+    "operatorSource": "https://online.bunka.go.jp/heritages/detail/215989",
+    "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E4%BE%8D%E5%A1%9A%E5%8F%A4%E5%A2%B3%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E6%B9%AF%E6%B4%A5%E4%B8%8A"
   },
   {
     "slug": "kurobane-basho-museum",
@@ -570,13 +580,16 @@ export const nearbySpots: NearbySpot[] = [
     "image": "https://tochigifan.com/tcfbox/image/2026/01/IMGP7020-2-768x512.jpg",
     "imageSource": "https://tochigifan.com/spot/23693/",
     "operator": "大田原市",
-    "fee": "大人300円、小中学生100円"
+    "fee": "大人300円、小中学生100円",
+    "hours": "9:30〜17:00（最終入館16:30。9:30開館は試行）",
+    "closed": "月曜（祝日の場合は翌日）と年末年始。臨時休館は市の案内を参照",
+    "map": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%BE%BD%E8%8A%AD%E8%95%89%E3%81%AE%E9%A4%A8%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E5%89%8D%E7%94%B0980-1"
   },
   {
     "slug": "kurobane-castle-park",
     "name": "黒羽城址公園",
     "town": "大田原市",
-    "address": "黒羽前田",
+    "address": "前田",
     "description": "大関氏の城跡を利用した公園。堀や地形をたどり、本丸跡から那珂川の方向を見渡せる。",
     "access": "黒羽前田の公園入口へ車で。公共交通なら大雄寺入口停留所方面のバスを調べます。",
     "visit": "園内図で本丸跡の方向を確認し、園路から堀の深さを見比べて高台へ向かいましょう。",
@@ -584,7 +597,10 @@ export const nearbySpots: NearbySpot[] = [
     "source": "https://www.city.ohtawara.tochigi.jp/docs/2013082767578/",
     "image": "https://machinagi.com/_astro/kurobane-basho-castle-park-walk.CT6wOnGK_1x3IaE.webp",
     "imageSource": "https://machinagi.com/kurobane-basho-castle-park-walk/",
-    "contact": "大田原市の観光案内"
+    "contact": "大田原市の観光案内",
+    "operator": "大田原市",
+    "operatorSource": "https://www.city.ohtawara.tochigi.jp/docs/2025101600018/file_contents/dai2kikeikaku_pabukome.pdf#page=97",
+    "map": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%BE%BD%E5%9F%8E%E5%9D%80%E5%85%AC%E5%9C%92%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E5%89%8D%E7%94%B0"
   },
   {
     "slug": "daiouji",
@@ -600,7 +616,8 @@ export const nearbySpots: NearbySpot[] = [
     "imageSource": "https://www.tochinavi.net/spot/home/?id=13619",
     "operator": "大雄寺",
     "hours": "9:00〜17:00",
-    "fee": "屋外無料。堂内は事前連絡、大人700円"
+    "fee": "屋外無料。堂内は事前連絡、大人700円",
+    "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%9B%84%E5%AF%BA%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E9%BB%92%E7%BE%BD%E7%94%B0%E7%94%BA450"
   }
 ];
 
