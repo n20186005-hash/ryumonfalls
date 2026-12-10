@@ -4,6 +4,8 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import { nearbySpots, nearbyUrl } from "@/data/nearby";
 
+import { nearbyRoutes, nearbyRouteUrl } from "@/data/nearby-routes";
+
 const towns = [...new Set(nearbySpots.map(({ town }) => town))];
 ---
 <BaseLayout title="龍門の滝の周辺観光｜那須烏山・栃木県東部" description="龍門の滝から足を延ばせる史跡、寺社、公園、美術館。那須烏山市内と那珂川・栃木県東部の立ち寄り先を市町別に紹介します。" path="/nearby/">
@@ -12,6 +14,20 @@ const towns = [...new Set(nearbySpots.map(({ town }) => town))];
       <Breadcrumb tone="light" items={[{ label: "龍門の滝 ホーム", href: "/" }, { label: "周辺スポット" }]} />
       <h1>龍門の滝の周辺スポット</h1>
       <p>滝と一緒に歩ける那須烏山の名所から、那珂川沿いと栃木県東部の立ち寄り先まで。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading title="エリア別の半日コース" />
+      <div class="list-grid">
+        {nearbyRoutes.map((route) => (
+          <article class="list-card">
+            <h3><a href={nearbyRouteUrl(route)}>{route.title}</a></h3>
+            <p>{route.mode}・{route.duration}</p>
+            <p>{route.intro}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
   {towns.map((town) => (
