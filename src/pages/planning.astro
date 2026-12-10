@@ -17,7 +17,7 @@ const breadcrumbItems = [
 ];
 
 const schema = [placeJsonLd(Astro.site), breadcrumbJsonLd(breadcrumbItems, Astro.site)].filter(
-  (value): value is Record<string, unknown> => Boolean(value)
+  (value) => value !== undefined
 );
 
 const title = `旅の計画｜${place.name}（${place.englishName}）の天気・設備・モデルコース`;
