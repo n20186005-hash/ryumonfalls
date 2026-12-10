@@ -1,0 +1,64 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { nearbyRoutes, nearbyRouteUrl, resolveRouteStop } from "@/data/nearby-routes";
+
+export function getStaticPaths() {
+  return nearbyRoutes.map((route) => ({ params: { route: route.slug }, props: { route } }));
+}
+
+interface Props { route: (typeof nearbyRoutes)[number] }
+const { route } = Astro.props;
+const path = nearbyRouteUrl(route);
+const stops = route.stops.map((stop) => ({ ...stop, ...resolveRouteStop(stop.slug) }));
+const schema = {
+  "@context": "https://schema.org", "@type": "ItemList",
+  name: route.title,
+  itemListOrder: "https://schema.org/ItemListOrderAscending",
+  itemListElement: stops.map((stop, index) => ({
+    "@type": "ListItem", position: index + 1, name: stop.name,
+    url: new URL(stop.url, Astro.site).href
+  }))
+};
+---
+<BaseLayout title={`${route.title}｜龍門の滝 周辺観光`} description={route.intro} path={path} schema={schema}>
+  <section class="page-title">
+    <div class="page-title-inner">
+      <Breadcrumb tone="light" items={[{ label: "龍門の滝 ホーム", href: "/" }, { label: "周辺スポット", href: "/nearby/" }, { label: route.title }]} />
+      <p class="eyebrow">{route.area}</p>
+      <h1>{route.title}</h1>
+      <p>{route.intro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split-panel">
+      <div>
+        <SectionHeading title="立ち寄る順序" />
+        <ol class="access-steps">
+          {stops.map((stop) => (
+            <li><a href={stop.url}><strong>{stop.name}</strong></a>（{stop.duration}）<br />{stop.note}</li>
+          ))}
+        </ol>
+      </div>
+      <aside class="panel">
+        <h2>移動と所要時間</h2>
+        <p>{route.mode}・{route.duration}</p>
+        <p>所要時間は行程を組むための目安です。</p>
+        <p>{route.access}</p>
+        <p><a href={route.source}>観光・交通情報の出典</a></p>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading title="ほかの半日コース" />
+      <ul>
+        {nearbyRoutes.filter((item) => item.slug !== route.slug).map((item) => (
+          <li><a href={nearbyRouteUrl(item)}>{item.title}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn-dark" href="/nearby/">周辺スポット一覧</a>
+    </div>
+  </section>
+</BaseLayout>
