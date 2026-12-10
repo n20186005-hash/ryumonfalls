@@ -6,6 +6,7 @@ import { nearbyMap, nearbySpots, nearbyUrl, type NearbySpot } from "@/data/nearb
 
 import { nearbyRoutes, nearbyRouteUrl, resolveRouteStop } from "@/data/nearby-routes";
 
+import { nearbyEditorial } from "@/data/nearby-editorial";
 import { nearbyVisitGuides } from "@/data/nearby-visit-guides";
 
 export function getStaticPaths() {
@@ -16,6 +17,11 @@ interface Props { spot: NearbySpot }
 const { spot } = Astro.props;
 const path = nearbyUrl(spot);
 const guide = nearbyVisitGuides[spot.slug];
+const editorial = nearbyEditorial[spot.slug];
+const visitorSource = spot.infoSource ?? spot.source;
+const hours = spot.hours ?? "日中の見学を組み、訪問日の公開案内をご覧ください。";
+const fee = spot.fee ?? "見学や体験の料金は施設・観光案内をご覧ください。";
+const photos = [[spot.image, `${spot.name}の現地写真`, spot.imageSource ?? spot.source], ...(guide?.photos ?? [])];
 const address = `栃木県${spot.town}${spot.address ?? ""}`;
 const map = nearbyMap(spot);
 const related = nearbySpots.filter((item) => item.town === spot.town && item.slug !== spot.slug).slice(0, 3);
@@ -30,7 +36,7 @@ const breadcrumb = [
   { label: "周辺スポット", href: "/nearby/" },
   { label: spot.name }
 ];
-const faq = guide?.faq.map(([question, answer]) => ({ question, answer })) ?? [
+const existingFaq = guide?.faq.map(([question, answer]) => ({ question, answer })) ?? [
   { question: `${spot.name}はどこにありますか？`, answer: `${address}にあります。ページ内の地図から目的地を開けます。` },
   { question: `${spot.name}への行き方は？`, answer: spot.access },
   { question: "どんな順序で見て回れますか？", answer: spot.visit },
@@ -43,6 +49,7 @@ const faq = guide?.faq.map(([question, answer]) => ({ question, answer })) ?? [
     answer: `同じ${spot.town}の${related.map(({ name }) => name).join("、")}も周辺ガイドで紹介しています。`
   }
 ];
+const faq = [...existingFaq, editorial.faq];
 const schema = {
   "@context": "https://schema.org", "@type": "TouristAttraction",
   "@id": new URL(path + "#place", Astro.site).href,
@@ -76,69 +83,38 @@ const faqSchema = {
       <p class="eyebrow">栃木県{spot.town}</p>
       <h1>{spot.name}</h1>
       <p>{spot.description}</p>
+      {spot.hours && <p>{spot.hours}</p>}
+      <p><a href={map}>Google マップの評価・口コミを見る</a></p>
       <a class="btn btn-ghost" href={map}>Google マップで場所を見る</a>
     </div>
   </section>
-  {guide && (
-    <section class="section" aria-labelledby="about-spot">
-      <div class="container">
-        <div class="story-card">
-          <h2 id="about-spot">{spot.name}について</h2>
-          <p>{guide.management}</p>
-          <p><a href={spot.operatorSource ?? spot.source}>管理・運営の参照資料</a></p>
-        </div>
+  <section class="section" aria-labelledby="about-spot">
+    <div class="container story-grid">
+      <div class="story-card">
+        <h2>{spot.name}を歩く</h2>
+        <h3>見学のすすめ</h3>
+        <p>{guide?.tip ?? spot.visit}</p>
+        <h3>見どころ</h3>
+        <p>{editorial.highlight}</p>
+        <h2 id="about-spot">{spot.name}について</h2>
+        <p>{guide?.management ?? (spot.operator ? `管理・運営は${spot.operator}です。` : spot.description)}</p>
+        {spot.contact && <p>問い合わせ先：{spot.contact}</p>}
+        <a href={spot.operatorSource ?? spot.source}>{spot.operator || guide ? "管理・運営の参照資料" : "現地の見学案内"}</a>
       </div>
-    </section>
-  )}
+      <figure class="spot-photo">
+        <img src={photos[0][0]} alt={photos[0][1]} loading="lazy" decoding="async" />
+        <figcaption><a href={photos[0][2]}>写真出典</a></figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="section">
     <div class="container split-panel">
-      <div>
-        <SectionHeading title={`${spot.name}の見どころ`} />
-        {!guide && spot.operator && <p>管理・運営：{spot.operator}（<a href={spot.operatorSource ?? spot.source}>施設資料</a>）</p>}
-        <figure class="spot-photo">
-          <img src={spot.image} alt={`${spot.name}の現地写真`} loading="lazy" decoding="async" />
-          <figcaption><a href={spot.imageSource ?? spot.source}>写真出典</a></figcaption>
-        </figure>
-        {guide && (
-          <>
-            <h3>歴史と成り立ち</h3>
-            <p>{guide.background}</p>
-            <h3>造りと観察のポイント</h3>
-            <p>{guide.features}</p>
-            <h3>見学時間の目安</h3>
-            <p>{guide.tip}</p>
-          </>
-        )}
-        <h3>見学の順序</h3>
-        <ol class="access-steps">
-          {(guide?.steps ?? [spot.access, spot.visit]).map((step) => <li>{step}</li>)}
-        </ol>
-        {guide && <p>{spot.visit}</p>}
-        {route && (
-          <div>
-            <h3>このスポットを含む半日コース</h3>
-            <p><a href={nearbyRouteUrl(route)}>{route.title}</a>の第{position + 1}地点です。{route.stops[position].note}</p>
-            {previousStop && <p>一つ前の立ち寄り先は<a href={previousStop.url}>{previousStop.name}</a>です。</p>}
-            {nextStop && <p>次は<a href={nextStop.url}>{nextStop.name}</a>へ進みます。</p>}
-          </div>
-        )}
-        <h3>撮影・観賞のポイント</h3>
-        <p>{spot.scene}</p>
-        {guide?.photos.map(([url, alt, source]) => (
-          <figure class="spot-photo">
-            <img src={url} alt={alt} loading="lazy" decoding="async" />
-            <figcaption><a href={source}>写真出典</a></figcaption>
-          </figure>
-        ))}
-        <h2>交通アクセス</h2>
-        <p>{spot.access}</p>
-        {guide && <p><a href={map}>{spot.name}を Google マップで開く</a></p>}
-      </div>
       <div class="panel">
         <h2>基本情報</h2>
         <dl>
           <div><dt>名称</dt><dd>{spot.name}</dd></div>
           <div><dt>{spot.address ? "所在地" : "エリア"}</dt><dd>{address}</dd></div>
+          {spot.operator && <div><dt>管理・運営</dt><dd>{spot.operator}</dd></div>}
           {spot.hours && <div><dt>開館・利用時間</dt><dd>{spot.hours}</dd></div>}
           {spot.closed && <div><dt>休館日</dt><dd>{spot.closed}</dd></div>}
           {spot.fee && <div><dt>料金</dt><dd>{spot.fee}</dd></div>}
@@ -146,12 +122,61 @@ const faqSchema = {
           <div><dt>施設・観光案内</dt><dd><a href={spot.source}>{spot.name}の案内を読む</a></dd></div>
         </dl>
       </div>
+      <div class="story-card">
+        <h2>開館・利用時間</h2>
+        <p>{hours}</p>
+        {spot.closed && <p>{spot.closed}</p>}
+        <h2>料金</h2>
+        <p>{fee}</p>
+        <a href={visitorSource}>利用時間・料金の案内</a>
+        <h2>交通アクセス</h2>
+        <p>{spot.access}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading title="歴史・造りと観察のポイント" />
+      {guide ? (
+        <>
+          <h3>歴史と成り立ち</h3><p>{guide.background}</p>
+          <h3>造りと観察のポイント</h3><p>{guide.features}</p>
+        </>
+      ) : <p>{editorial.highlight}</p>}
+      <h2>見学の順序</h2>
+      <ol class="access-steps">
+        {(guide?.steps ?? [spot.access, spot.visit, spot.scene]).map((step) => <li>{step}</li>)}
+      </ol>
+      {guide && <p>{spot.visit}</p>}
+      {route && (
+        <div>
+          <h3>このスポットを含む半日コース</h3>
+          <p><a href={nearbyRouteUrl(route)}>{route.title}</a>の第{position + 1}地点です。{route.stops[position].note}</p>
+          {previousStop && <p>一つ前の立ち寄り先は<a href={previousStop.url}>{previousStop.name}</a>です。</p>}
+          {nextStop && <p>次は<a href={nextStop.url}>{nextStop.name}</a>へ進みます。</p>}
+        </div>
+      )}
+      <h2>見学時の注意</h2>
+      <p>{editorial.notice}</p>
+      <h2>撮影・観賞のポイント</h2>
+      <p>{spot.scene}</p>
+      {photos.slice(1).map(([url, alt, source]) => (
+        <figure class="spot-photo">
+          <img src={url} alt={alt} loading="lazy" decoding="async" />
+          <figcaption><a href={source}>写真出典</a></figcaption>
+        </figure>
+      ))}
+      <h2>宿泊の拠点</h2>
+      <p>{editorial.stay}</p>
     </div>
   </section>
   <section class="section">
     <div class="container">
       <SectionHeading title="評価・口コミ" />
       <a class="btn btn-dark" href={map}>Google マップで{spot.name}の評価・口コミを見る</a>
+      <h2>所在地・地図</h2>
+      <p>{address}</p>
+      <a href={map}>{spot.name}を Google マップで開く</a>
     </div>
   </section>
   <section class="section">
@@ -163,6 +188,7 @@ const faqSchema = {
   <section class="section">
     <div class="container">
       <SectionHeading title="周辺の立ち寄り先" />
+      <p>ほかの見どころや半日コースは周辺スポット一覧から選べます。</p>
       <ul>
         {related.map((item) => <li><a href={nearbyUrl(item)}>{item.name}</a></li>)}
         <li><a href="/nearby/">龍門の滝 周辺スポット一覧</a></li>

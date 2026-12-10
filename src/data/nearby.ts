@@ -14,6 +14,7 @@ export interface NearbySpot {
   closed?: string;
   fee?: string;
   source: string;
+  infoSource?: string;
   image: string;
   imageSource?: string;
   map?: string;
@@ -85,8 +86,10 @@ export const nearbySpots: NearbySpot[] = [
     "source": "https://www.nasukarasuyama.com/watch/%E3%81%A9%E3%81%86%E3%81%8F%E3%81%A4%E9%85%92%E8%94%B5/",
     "image": "https://www.nasukarasuyama.com/wp/wp-content/uploads/2024/04/f0c19afecb6da680d84f54360d52cf6f.jpg",
     "map": "https://goo.gl/maps/cJ1pYPksKnAuSzox8",
-    "hours": "4〜11月の土日祝 10:00〜16:00（変更は見学案内を参照）",
-    "scene": "坑道の奥行きと貯蔵棚が並ぶ様子に注目。撮影や立入範囲は見学案内に従ってください。"
+    "hours": "公開日の10:00〜16:00。開館日は蔵元の見学カレンダーを参照",
+    "scene": "坑道の奥行きと貯蔵棚が並ぶ様子に注目。撮影や立入範囲は見学案内に従ってください。",
+    "fee": "大人300円、20歳未満無料",
+    "infoSource": "https://azumarikishi.co.jp/tour/"
   },
   {
     "slug": "yakumo-shrine",
@@ -129,7 +132,11 @@ export const nearbySpots: NearbySpot[] = [
     "image": "https://airial.travel/_next/image?q=70&url=https%3A%2F%2Fcoinventmediastorage.blob.core.windows.net%2Fmedia-storage-container%2Fgphoto_ChIJsWSU0EXbIWARfmYQzdeXn1U_1.jpg&w=3840",
     "imageSource": "https://airial.travel/attractions/japan/nakagawa/bato-hiroshige-museum-of-art-xAt5kQkj",
     "operatorSource": "https://www.town.tochigi-nakagawa.lg.jp/office0021/division-1.html",
-    "scene": "格子の近景と屋根の水平線を見比べるなら、入口前で一度立ち止まりましょう。"
+    "scene": "格子の近景と屋根の水平線を見比べるなら、入口前で一度立ち止まりましょう。",
+    "hours": "9:30〜17:00（最終入館16:30）",
+    "fee": "企画展は一般500円、高校・大学生300円、中学生以下無料。特別展は別料金",
+    "closed": "月曜（祝日の場合は翌日）、展示替え期間など",
+    "infoSource": "https://www.town.tochigi-nakagawa.lg.jp/0093/info-0000000545-0.html"
   },
   {
     "slug": "ichikai-shibazakura-park",
@@ -176,7 +183,10 @@ export const nearbySpots: NearbySpot[] = [
     "image": "https://www.tochinavi.net/img/kuchikomi/02/IMG01_9877ad5b60541d6656cefb88dd3b29071b39886f.jpg",
     "imageSource": "https://www.tochinavi.net/spot/home/?id=17718",
     "operatorSource": "https://www.town.tochigi-nakagawa.lg.jp/0093/info-0000000548-0.html",
-    "scene": "館内で出土品を見たあと、展示地図で遺跡の位置と川の流れを重ねてみましょう。"
+    "scene": "館内で出土品を見たあと、展示地図で遺跡の位置と川の流れを重ねてみましょう。",
+    "hours": "9:30〜17:00（最終入館16:30）",
+    "fee": "一般100円、高校・大学生50円、小中学生以下無料",
+    "infoSource": "https://www.town.tochigi-nakagawa.lg.jp/0093/info-0000000548-0.html"
   },
   {
     "slug": "kentokuji",
@@ -205,7 +215,9 @@ export const nearbySpots: NearbySpot[] = [
     "image": "https://assets.st-note.com/img/1727276397-5BdfqEk2pVOxvLjUMhIY19JH.jpg?width=1200",
     "imageSource": "https://note.com/ryuzoujibunko/n/n6546c9f103e0",
     "operatorSource": "https://www.town.takanezawa.tochigi.jp/learning/rekishi/rekimin/",
-    "scene": "農家の道具を探して、稲作や家での作業にどう使ったか展示解説と照らし合わせます。"
+    "scene": "農家の道具を探して、稲作や家での作業にどう使ったか展示解説と照らし合わせます。",
+    "hours": "9:00〜17:00",
+    "fee": "入館無料"
   },
   {
     "slug": "hanatate-forest-park",
@@ -333,7 +345,10 @@ export const nearbySpots: NearbySpot[] = [
     "image": "https://moment.lexus-fs.jp/assets/img/articles/20240910-04/06.jpg",
     "imageSource": "https://moment.lexus-fs.jp/general/lifestyle/20240910-04/",
     "operatorSource": "https://mashiko-sankokan.net/top/access/",
-    "scene": "器だけでなく、茅葺きの建物や庭越しの外観も見どころに入れて回りましょう。"
+    "scene": "器だけでなく、茅葺きの建物や庭越しの外観も見どころに入れて回りましょう。",
+    "hours": "10:00〜17:00（最終入館16:30）",
+    "fee": "大人1,100円、中高生550円、小学生以下無料",
+    "infoSource": "https://mashiko-sankokan.net/2026/04/03/2052/"
   },
   {
     "slug": "mashiko-museum-of-ceramic-art",
@@ -375,7 +390,10 @@ export const nearbySpots: NearbySpot[] = [
     "source": "https://www.tochigiji.or.jp/spot/s5287",
     "image": "https://www.japan-guide.com/chottozeitaku/g/161125_09.jpg",
     "imageSource": "https://www.japan-guide.com/chottozeitaku/161125.html",
-    "scene": "楼門と三重塔の位置関係は、参道から見上げるとよくわかります。"
+    "scene": "楼門と三重塔の位置関係は、参道から見上げるとよくわかります。",
+    "address": "益子4469",
+    "fee": "境内無料、本堂内陣300円",
+    "infoSource": "https://japanheritage.jp/ja/tochigi/heritage/saimyoji-temple-three-story-a"
   },
   {
     "slug": "yakemori-mitsumata",
@@ -413,7 +431,8 @@ export const nearbySpots: NearbySpot[] = [
     "source": "https://www.tochigiji.or.jp/spot/s68081",
     "image": "https://www.tochinavi.net/img/feature/block/BLO0023094401_1711514921.jpg",
     "imageSource": "https://www.tochinavi.net/feature/home.shtml?id=12286",
-    "scene": "春は遠くの桜と水面を一緒に眺め、夏は池のほとりの草花を探してみましょう。"
+    "scene": "春は遠くの桜と水面を一緒に眺め、夏は池のほとりの草花を探してみましょう。",
+    "address": "益子677付近"
   },
   {
     "slug": "koisago",
@@ -600,7 +619,9 @@ export const nearbySpots: NearbySpot[] = [
     "contact": "大田原市の観光案内",
     "operator": "大田原市",
     "operatorSource": "https://www.city.ohtawara.tochigi.jp/docs/2025101600018/file_contents/dai2kikeikaku_pabukome.pdf#page=97",
-    "map": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%BE%BD%E5%9F%8E%E5%9D%80%E5%85%AC%E5%9C%92%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E5%89%8D%E7%94%B0"
+    "map": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%BE%BD%E5%9F%8E%E5%9D%80%E5%85%AC%E5%9C%92%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%A4%A7%E7%94%B0%E5%8E%9F%E5%B8%82%E5%89%8D%E7%94%B0",
+    "fee": "入園無料",
+    "infoSource": "https://www.tochigiji.or.jp/spot/s4426/"
   },
   {
     "slug": "daiouji",
