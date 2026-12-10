@@ -1,0 +1,33 @@
+---
+import SectionHeading from "@/components/SectionHeading.astro";
+import RatingSummary from "@/components/RatingSummary.astro";
+import { googleMapsShareUrl, place } from "@/data/place";
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const designatedManager = "https://www.city.nasukarasuyama.lg.jp/city-administration/city-facilities/designated-manager/page003664.html";
+const locationGuide = "https://www.city.nasukarasuyama.lg.jp/community-tourism-industry/film-commission/location-list/page000094.html";
+---
+<section class="section">
+  <div class="container split-panel">
+    <div>
+      <SectionHeading title="龍門の滝の見学窓口" />
+      <p>滝周辺の観光案内は<a href={locationGuide}>那須烏山市商工観光課</a>へ。</p>
+      <p>隣接する龍門ふるさと民芸館の指定管理者は<a href={designatedManager}>一般社団法人那須烏山市観光協会</a>です。</p>
+      <a class="btn btn-dark" href="/nearby/">周辺スポットを見る</a>
+    </div>
+    {!compact && (
+      <div class="panel">
+        <h3>基本情報と交通</h3>
+        <dl>
+          <div><dt>所在地</dt><dd>{place.address}</dd></div>
+          <div><dt>料金</dt><dd>{place.fee}</dd></div>
+          <div><dt>最寄駅</dt><dd>{place.station}</dd></div>
+          <div><dt>駐車場</dt><dd>{place.parking}</dd></div>
+        </dl>
+        <p><a href="/access/">交通・駐車場の詳細</a> · <a href={googleMapsShareUrl}>Google マップ</a></p>
+        <RatingSummary variant="compact" />
+      </div>
+    )}
+  </div>
+</section>

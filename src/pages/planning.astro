@@ -1,4 +1,5 @@
 ---
+import FallsVisitDetails from "@/components/FallsVisitDetails.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
@@ -16,7 +17,7 @@ const breadcrumbItems = [
 ];
 
 const schema = [placeJsonLd(Astro.site), breadcrumbJsonLd(breadcrumbItems, Astro.site)].filter(
-  (value): value is Record<string, unknown> => Boolean(value)
+  (value) => value !== undefined
 );
 
 const title = `旅の計画｜${place.name}（${place.englishName}）の天気・設備・モデルコース`;
@@ -115,5 +116,6 @@ const description = `${place.state}${place.city}・${place.name}を訪れる前�
     </div>
   </section>
 
+  <FallsVisitDetails />
   <SourcesSection />
 </BaseLayout>
